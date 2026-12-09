@@ -1,0 +1,54 @@
+Try Yourself:
+Insertion sort for learner records, sorted by marks.
+
+function insertion_sort(records)
+    for i<-1 to length(records)-1
+        key<-records[i]
+        j<- i-1
+        while j>=0 and a[j]>key
+            a[j+1] <- a[j]
+            j<-j-1
+        a[j+1]<-key
+
+    return records
+
+insertion_sort([42,17,35,8,26])
+
+Dry Run:
+
+i=1
+key=17
+j=0
+0>=0 true 42>17 true  [17,42,35,8,26]
+j=-1 -1>=0 false
+
+i=2
+key=35
+j=1
+1>=0 true 42>35 true [17,35,42,8,26]
+j=0
+0>=0 true 17>35 false
+
+i=3
+key=8
+j=2
+2>=0 true 42>8 true [17,35,8,42,26]
+j=1
+1>=0 true 35>8 true [17,8,35,42,26]
+j=0
+0>=0 true 17>8 true [8,17,35,42,26]
+j=-1 false
+
+i=4
+key=26
+j=3
+3>=0 true 42>26 true [8,17,35,26,42]
+j=2
+2>=0 true 35>26 true [8,17,26,35,42]
+j=1
+1>=0 true 17>26 false
+
+Final Sorted records [8,17,26,35,42]
+
+Number of comparison - 9
+Number of shifts - 7
