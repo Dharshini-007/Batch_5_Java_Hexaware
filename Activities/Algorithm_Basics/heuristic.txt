@@ -1,0 +1,66 @@
+Try It Yourself — Small-Batch Rule
+
+Learners now prefer SMALL batches. Write
+recommend(batches, course, session, max_size).
+Add +1 when seats ≤ max_size and drop the 'seats ≥ 5' rule. Use
+the same four batches
+
+FUNCTION recommend(batches, course, session, max_size)
+    best <- NONE, best_score <- -1
+    FOR EACH b IN batches
+        IF b.seats=0 THEN CONTINUE
+        points <- 0
+        IF b.course=course THEN points <- points+3
+        IF b.session=session THEN points <- points+2
+        IF b.seats<=max_size THEN points <- points+1
+        IF points>best_score THEN
+            best <- b, best_score <- points
+    RETURN best.name
+recommend(batches, "Cloud", "Evening", 10)
+
+Dry run:
+
+course=Cloud
+session=Evening
+max_size=10
+
+best=NONE
+best_score=-1
+
+WD-M1:
+points=0
+Course match=No
+Session match=No
+Seats 2<=10= Yes
+points=1
+best=WD-M1
+best_score=1
+
+WD-E1:
+seats=0
+Skip this batch
+
+WD-E2:
+points=0
+Course match=No
+Session match=Yes
+points = 0+2= 2
+Seats 6<=10=Yes
+points =2+1=3
+best =WD-E2
+best_score=3
+
+CL-E1:
+points=0
+Course match=Yes
+points =0+3=3
+Session match=Yes
+points =3+2 =5
+Seats 8<=10=Yes
+points=5+1=6
+best=CL-E1
+best_score=6
+
+returns best.name
+
+prints output as CL-E1

@@ -1,0 +1,52 @@
+Try It Yourself — Waitlist
+
+Allocate 8 learners to X = 3, Y = 2, Z = 2 seats with
+first-fit, and keep a waitlist.
+Return the allocation per batch and the waitlist for anyone who
+does not fit. Print both.
+
+FUNCTION allocate(learners)
+    X=3, Y=2, Z=2
+    waitlist=empty list
+    FOR EACH learner IN learners
+        placed=FALSE
+        FOR EACH batch IN [X, Y, Z]
+            IF batch has free seat THEN
+                allocate learner to batch
+                placed=TRUE
+                BREAK
+        IF placed=FALSE THEN
+            ADD learner TO waitlist
+    PRINT X, Y, Z
+    PRINT waitlist
+
+Dryrun:
+
+L1=X
+X=1 seat filled
+L2=X
+X=2 seats filled
+L3=X
+X=3 seats filled
+L4=X full
+Y=L4
+L5=X full
+Y=L5
+L6=X full
+Y full
+Z=L6
+L7=X full
+Y full
+Z=L7
+L8=X full
+Y full
+Z full
+placed=FALSE
+
+L8 added to waitlist
+
+output:
+Batch X=[L1, L2, L3]
+Batch Y=[L4, L5]
+Batch Z=[L6, L7]
+Waitlist=[L8]

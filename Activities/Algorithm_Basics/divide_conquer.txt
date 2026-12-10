@@ -1,0 +1,46 @@
+Try It Yourself — Count the Steps
+
+Write count_steps(ids, target) that returns (index,
+number of iterations) using binary search.
+data = [3, 8, 15, 21, 34, 42, 57, 63, 71] (sorted). Return -1 as the
+index when the target is missing.
+
+FUNCTION count_steps(ids, target)
+    low=0
+    high=length(ids)-1
+    steps=0
+    WHILE low<=high
+        steps=steps+1
+        mid=(low+high)/2
+        IF ids[mid]=target THEN
+            RETURN (mid, steps)
+        ELSE IF ids[mid] < target THEN
+            low=mid+1
+        ELSE
+            high=mid-1
+    RETURN (-1, steps)
+count_steps(data, 57)
+
+Dryrun:
+
+low=0
+high=8
+steps=0
+Iteration 1:
+steps=1
+mid=(0+8)/2
+mid=4
+data[4]=34
+34<57
+low=mid+1
+low=5
+Iteration 2:
+steps=2
+mid=(5+8)/2
+mid=6
+data[6]=57
+57=57
+Target found
+
+output:
+(6, 2)
