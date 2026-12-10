@@ -1,0 +1,34 @@
+Try It Yourself — Queue on a Plain List
+
+Write a ListQueue class on a plain list — and count
+how many items it shifts.
+
+CLASS ListQueue
+    shifts=0
+    FUNCTION enqueue(item)
+        ADD item to END of items
+    FUNCTION dequeue()
+        IF items is empty THEN  
+            RETURN "empty"
+        shifts<-shifts+length(items)-1
+        RETURN REMOVE item at index 0
+    FUNCTION peek()
+        IF items is empty THEN
+            RETURN "empty"
+        RETURN items[0]
+    FUNCTION is_empty()
+        RETURN length(items)=0
+    FUNCTION size()
+        RETURN length(items)
+
+Dryrun:
+enqueue A [A]
+enqueue B [A,B]
+enqueue C [A,B,C]
+dequeue
+index 0 - A
+shift= 0+2=2
+[B,C]
+RETURNS - A 
+peek - B
+size - 2
