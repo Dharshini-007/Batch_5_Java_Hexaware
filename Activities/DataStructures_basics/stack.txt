@@ -1,0 +1,35 @@
+Try It Yourself — Stack on a Plain List
+
+Write a Stack class that stores its items in a plain list.
+
+CLASS Stack
+    items=empty list
+    FUNCTION push(item)
+        Add item at End of items
+    FUNCTION pop()
+        IF items is empty THEN
+            RETURN "empty"
+        RETURN REMOVE last item
+    FUNCTION peek()
+        IF items is empty THEN
+            RETURN "empty"
+        RETURN last item
+    FUNCTION is_empty()
+        RETURN length(items)=0  //returns true or false
+    FUNCTION size()
+        RETURN length(items)
+
+Dryrun:
+push 10  -[10]
+push 20  -[10,20]
+push 30  -[10,20,30]
+pop - [10,20]
+peek -20
+size -2
+is_empty -false
+pop -[10]
+pop -[]
+size -0
+pop -"empty"
+peek -"empty"
+is_empty -true "list is empty"
