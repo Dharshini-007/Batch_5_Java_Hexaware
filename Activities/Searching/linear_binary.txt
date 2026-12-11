@@ -1,0 +1,75 @@
+Try It Yourself — Implement Both
+
+Implement linear_search and binary_search. Each
+returns (index, comparisons).
+
+FUNCTION linear_search(ids, target)
+    comparisons=0
+    FOR i=0 TO length(ids)-1
+        comparisons=comparisons+1
+        IF ids[i]=target THEN
+            RETURN(i, comparisons)
+    RETURN(-1, comparisons)
+
+FUNCTION binary_search(ids, target)
+    low=0
+    high=length(ids)-1
+    comparisons=0
+    WHILE low<=high
+        mid=(low + high)/2
+        comparisons=comparisons+1
+        IF ids[mid]=target THEN
+            RETURN(mid, comparisons)
+        ELSE IF ids[mid]<target THEN
+            low=mid+1
+        ELSE
+            high=mid-1
+    RETURN(-1, comparisons)
+
+Dryrun:
+
+linear_search(ids, 120)
+
+ids=[101,104,108,112,115,120,123,130]
+i=0
+ids[0]=101  101!=120
+comparisons=1
+i=1
+ids[1]=104  104!=120
+comparisons=2
+i=2
+ids[2]=108  108!=120
+comparisons=3
+i=3
+ids[3]=112  112!=120
+comparisons=4
+i=4
+ids[4]=115  115!=120
+comparisons=5
+i=5
+ids[5]=120120=120
+comparisons=6
+
+output (5, 6)
+
+
+Dryrun:
+
+binary_search(ids, 120)
+
+low=0
+high=7
+comparisons=0
+
+Iteration 1:
+mid=(0+7)/2=3
+ids[3]=112  112<120
+low=4
+comparisons=1
+
+Iteration 2:
+mid=(4+7)/2=5
+ids[5]=120  120=120
+comparisons=2
+
+output (5, 2)
