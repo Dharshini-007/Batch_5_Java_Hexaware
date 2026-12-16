@@ -1,0 +1,69 @@
+mysql> CREATE DATABASE GymMembership;
+Query OK, 1 row affected (0.01 sec)
+
+mysql> USE GymMembership;
+Database changed
+mysql> CREATE TABLE Member (
+    ->  member_id INT AUTO_INCREMENT PRIMARY KEY,
+    ->     name VARCHAR(50) NOT NULL,
+    ->     email VARCHAR(50) UNIQUE ,
+    ->     plan VARCHAR(20) DEFAULT 'Basic',
+    ->     age int CHECK (age>=16)
+    -> );
+Query OK, 0 rows affected (0.09 sec)
+
+mysql> CREATE TABLE Visit(
+    ->  member_id INT,
+    ->     visit_date DATE,
+    ->     PRIMARY KEY (member_id, visit_date),
+    ->     FOREIGN KEY (member_id) REFERENCES Member(member_id)
+    -> );
+Query OK, 0 rows affected (0.07 sec)
+
+mysql> ALTER TABLE Member ADD phone VARCHAR(15);
+Query OK, 0 rows affected (0.11 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> INSERT INTO Member (name, email, age, phone) VALUES
+    -> ('Asha', 'asha@mail.com', 25, '9000000001'),
+    -> ('Bala', 'bala@mail.com', 30, '9000000002'),
+    -> ('Chitra', 'chitra@mail.com', 22, '9000000003');
+Query OK, 3 rows affected (0.04 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+mysql> INSERT INTO Visit VALUES
+    -> (1, '2026-02-01'),
+    -> (1, '2026-02-02'),
+    -> (2, '2026-02-01'),
+    -> (3, '2026-02-03');
+Query OK, 4 rows affected (0.04 sec)
+Records: 4  Duplicates: 0  Warnings: 0
+
+mysql> UPDATE Member SET plan='Premium' WHERE name='Bala';
+Query OK, 1 row affected (0.04 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> DELETE FROM Visit WHERE member_id=3;
+Query OK, 1 row affected (0.04 sec)
+
+mysql> SELECT * FROM Member;
++-----------+--------+-----------------+---------+------+------------+
+| member_id | name   | email           | plan    | age  | phone      |
++-----------+--------+-----------------+---------+------+------------+
+|         1 | Asha   | asha@mail.com   | Basic   |   25 | 9000000001 |
+|         2 | Bala   | bala@mail.com   | Premium |   30 | 9000000002 |
+|         3 | Chitra | chitra@mail.com | Basic   |   22 | 9000000003 |
++-----------+--------+-----------------+---------+------+------------+
+3 rows in set (0.00 sec)
+
+mysql> SELECT * FROM Visit;
++-----------+------------+
+| member_id | visit_date |
++-----------+------------+
+|         1 | 2026-02-01 |
+|         1 | 2026-02-02 |
+|         2 | 2026-02-01 |
++-----------+------------+
+3 rows in set (0.00 sec)
+
+mysql>
