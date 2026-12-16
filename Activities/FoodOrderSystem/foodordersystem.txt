@@ -1,0 +1,41 @@
+Task 1 – First Normal Form (1NF)
+Rule: Every column must contain a single atomic value. No multiple values or repeating groups in a single cell.
+
+Task 2 – Second Normal Form (2NF)
+Rule: A table must be in 1NF and must not have partial dependencies.
+
+ask 3 – Third Normal Form (3NF)
+Rule: A table must be in 2NF and must not contain transitive dependencies.
+
+A transitive dependency occurs when:
+A → B and B → C, therefore A → C.
+
+Task 4 – Boyce-Codd Normal Form (BCNF)
+Rule: For every non-trivial functional dependency X → Y, X must be a superkey.
+
+7. Why should Burger and Pizza not be stored in the same cell?
+
+Because each cell must contain only one atomic value in 1NF. Storing multiple values makes searching, updating and filtering difficult.
+
+8. Why should customer details not be repeated for every order?
+
+It causes data redundancy and update anomalies. If the customer's phone number changes, multiple rows must be updated.
+
+9. Why should food details be maintained separately?
+
+Food details such as name and price should be stored once. This avoids duplication and makes price updates easier.
+
+10. What is the difference between 2NF and 3NF?
+
+2NF
+Removes partial dependency
+must satisfy 1NF
+3NF
+Removes transitive dependency
+must satisfy 2NF
+
+11. Can a table satisfy 3NF but still fail BCNF? Explain.
+
+Yes.
+3NF allows certain functional dependencies where the determinant is not a superkey, provided the dependent attribute is a prime attribute.
+BCNF is stricter: every determinant must be a superkey.
